@@ -6,20 +6,26 @@
 
 [Download for Chrome](https://github.com/Malenk0v/post-saver/releases/latest/download/post-saver-chrome.zip) · [Build for Safari](#safari) · [Benchmarks](#benchmarks)
 
-Right-click a post and choose **Save as Markdown**. Post Saver keeps the text and its original link together in a folder you choose. Open the resulting `.md` files in any text editor, point the extension at your Obsidian vault, or use a folder you already sync.
+Right-click a post, photo or video on almost any site and choose **Save with Post Saver**. It works on Instagram, X, Reddit, LinkedIn, Facebook and YouTube, and falls back to a generic mode everywhere else. Post Saver keeps the text, its original link, and downloaded photos and videos together in a folder you choose. Open the resulting `.md` files in any text editor, point the extension at your Obsidian vault, or use a folder you already sync.
 
 ## What gets saved
 
 | In the browser | In your folder |
 | --- | --- |
-| A post in an X timeline | The clicked post’s text, its permalink and Markdown references to its images |
+| A post on Instagram, X, Reddit, LinkedIn, Facebook, Threads, Bluesky… | The clicked post’s text, its permalink, and its photos and videos downloaded into `attachments/` |
+| A YouTube video (watch page or a video in a list) | Title, channel, description, link and the thumbnail |
+| A photo or video on any page | The file itself plus a link to the page |
 | An article | The article text and source URL. On pages without article markup, Post Saver uses the main content or page text |
 | A selection | The highlighted passage and a link back to its source |
 
-Each website gets a subfolder. Posts from `x.com` and `twitter.com` share the **X** folder.
+Each website gets a subfolder. Well-known platforms get readable names (**X**, **Instagram**, **Reddit**, **LinkedIn**, **Facebook**, **YouTube**…); other sites use their domain. Media files are named after a hash of their URL, so saving the same post twice does not download it again.
 
 ```text
 Saved posts/
+├── Instagram/
+│   ├── attachments/
+│   │   └── 3f9a1c0b7e2d45a8c6f1.jpg
+│   └── Morning at the lake.md
 ├── X/
 │   └── Cover illustration.md
 └── example.org/
@@ -43,7 +49,7 @@ Saving identical content under the same name reuses the existing note. When the 
 1. Download the [Chrome ZIP](https://github.com/Malenk0v/post-saver/releases/latest/download/post-saver-chrome.zip) and extract it to a permanent folder.
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing `manifest.json`.
 3. In Post Saver’s settings, click **Choose folder…** and allow write access. Reload any tabs that were open during installation.
-4. Right-click a post or passage and choose **Save as Markdown**. Click the extension’s icon to change folders or restore permission if Chrome asks again.
+4. Right-click a post, photo, video or passage and choose **Save with Post Saver**. Click the extension’s icon to change folders or restore permission if Chrome asks again.
 
 The ZIP runs in desktop Chrome using the File System Access API. The folder selection belongs to the Chrome profile. [Chrome’s unpacked-extension guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 
@@ -55,7 +61,7 @@ The Safari release includes the source and Xcode project. Building it requires m
 2. In **Signing & Capabilities**, select your team for both **PostSaver** and **SafariExtension**.
 3. Choose the **PostSaver** scheme and **My Mac**, then click **Run**. For a lasting installation, copy the built app to Applications and open it from there.
 4. Click **Choose folder…**, then **Open Safari Extensions**. Enable Post Saver and grant access to the sites you want to save from.
-5. Reload an open page, right-click a post, and choose **Save as Markdown**. Use **Change folder…** in the app to switch destinations for future saves.
+5. Reload an open page, right-click a post, and choose **Save with Post Saver**. Use **Change folder…** in the app to switch destinations for future saves.
 
 macOS remembers the selected folder with security-scoped bookmarks. Each signed process keeps its own persistent grant. [Apple’s Safari extension guide](https://developer.apple.com/documentation/safariservices/building-a-safari-app-extension).
 
@@ -78,7 +84,9 @@ xcrun swiftc -O Extension/NoteStore.swift Tests/Benchmark.swift -o .build/benchm
 
 ## Privacy and capture limits
 
-Capture and saving run locally. A folder in iCloud Drive or another sync service follows that service’s settings. X images are saved as remote references and your editor may fetch them when opening the note. Video, full discussion threads and text hidden behind a “Show more” control are outside the capture.
+Capture and saving run locally. A folder in iCloud Drive or another sync service follows that service’s settings. Photos and videos are downloaded by the extension itself, without your cookies, and capped at 40 MB per photo and 500 MB per video. Addresses on your local network are never fetched unless the page itself lives there. If a download fails, the note keeps a remote link instead.
+
+Streamed video (YouTube, most X, Instagram and Facebook videos) is delivered in encrypted or fragmented chunks rather than as one file, so Post Saver saves its thumbnail and a link to the original post. Direct video files, such as X GIFs, LinkedIn and many Reddit videos, are downloaded. Only the carousel slides already loaded by the page are captured. Full discussion threads and text hidden behind a “Show more” control are outside the capture.
 
 ## Development
 

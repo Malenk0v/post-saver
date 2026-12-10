@@ -11,7 +11,7 @@
     <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
     <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
     <key>NSHumanReadableDescription</key>
-    <string>Save posts and selected text as Markdown in your chosen folder.</string>
+    <string>Save posts, photos and videos from any site as Markdown in your chosen folder.</string>
     <key>NSExtension</key>
     <dict>
         <key>NSExtensionPointIdentifier</key><string>com.apple.Safari.extension</string>
@@ -24,7 +24,7 @@
         <array>
             <dict>
                 <key>Command</key><string>save-post</string>
-                <key>Text</key><string>Save as Markdown</string>
+                <key>Text</key><string>Save with Post Saver</string>
             </dict>
         </array>
     </dict>

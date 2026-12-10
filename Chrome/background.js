@@ -12,7 +12,7 @@ chrome.runtime.onInstalled.addListener(({reason}) => {
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId !== "save-post" || tab?.id == null) return;
-    chrome.tabs.sendMessage(tab.id, {name: "capture"}, {frameId: info.frameId ?? 0}).catch(async () => {
+    chrome.tabs.sendMessage(tab.id, {name: "capture", srcUrl: info.srcUrl}, {frameId: info.frameId ?? 0}).catch(async () => {
         await chrome.action.setBadgeText({tabId: tab.id, text: "!"});
         await chrome.action.setTitle({tabId: tab.id, title: t("reload")});
     });
@@ -20,7 +20,13 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (sender.id !== chrome.runtime.id || !sender.tab || message.name !== "write-post") return;
-    save(message.post).then(reply);
+    save(message.post).then(result => {
+        if (!result.failed) {
+            chrome.action.setBadgeText({tabId: sender.tab.id, text: ""}).catch(() => {});
+            chrome.action.setTitle({tabId: sender.tab.id, title: t("options")}).catch(() => {});
+        }
+        reply(result);
+    });
     return true;
 });
 
@@ -32,7 +38,8 @@ async function save(post) {
             throw new Error(t("needFolder"));
         }
         const result = await writePost(root, post);
-        return {failed: false, text: t(result.created ? "saved" : "duplicate") + " · " + root.name + "/" + result.path};
+        const text = t(result.created ? "saved" : "duplicate") + " · " + root.name + "/" + result.path;
+        return {failed: false, text: result.failed ? text + " · " + t("mediaFailed", [String(result.failed)]) : text};
     } catch (error) {
         return {failed: true, text: t("failed") + " · " + error.message};
     }

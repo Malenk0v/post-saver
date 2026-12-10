@@ -27,7 +27,9 @@ final class SafariExtensionHandler: SFSafariExtensionHandler {
                 let post = try Post(message: userInfo)
                 message = try Destination().withFolder { folder in
                     let result = try NoteStore(root: folder).save(post)
-                    return NSLocalizedString(result.created ? "Saved to " : "Already saved to ", comment: "") + folder.lastPathComponent + "/" + result.path
+                    let text = NSLocalizedString(result.created ? "Saved to " : "Already saved to ", comment: "") + folder.lastPathComponent + "/" + result.path
+                    guard result.failedMedia > 0 else { return text }
+                    return text + " · " + String(format: NSLocalizedString("%d file(s) could not be downloaded and were linked instead", comment: ""), result.failedMedia)
                 }
                 failed = false
             } catch {

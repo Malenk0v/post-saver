@@ -1,11 +1,11 @@
-"Save Safari posts as Markdown" = "Save Safari posts as Markdown";
+"Save posts, photos and videos from any site" = "Save posts, photos and videos from any site";
 "Destination folder" = "Destination folder";
 "Choose where to keep your Markdown files. Each site gets its own subfolder." = "Choose where to keep your Markdown files. Each site gets its own subfolder.";
 "Choose folder…" = "Choose folder…";
 "Change folder…" = "Change folder…";
 "Extension enabled" = "Extension enabled";
 "Safari extension" = "Safari extension";
-"Right-click a post or selection and choose “Save as Markdown”." = "Right-click a post or selection and choose “Save as Markdown”.";
+"Right-click a post, photo, video or selection on any site and choose “Save with Post Saver”." = "Right-click a post, photo, video or selection on any site and choose “Save with Post Saver”.";
 "Enable Post Saver and grant access to the sites you want to save from." = "Enable Post Saver and grant access to the sites you want to save from.";
 "Open Safari Extensions" = "Open Safari Extensions";
 "Open Safari → Settings → Extensions and select Post Saver." = "Open Safari → Settings → Extensions and select Post Saver.";
@@ -20,3 +20,6 @@
 "Saved to " = "Saved to ";
 "Already saved to " = "Already saved to ";
 "Could not save the post. " = "Could not save the post. ";
+"Video" = "Video";
+"Video: open the original post" = "Video: open the original post";
+"%d file(s) could not be downloaded and were linked instead" = "%d file(s) could not be downloaded and were linked instead";

@@ -25,7 +25,7 @@ private struct SetupView: View {
                     .resizable().frame(width: 62, height: 62)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Post Saver").font(.title.bold())
-                    Text("Save Safari posts as Markdown").foregroundStyle(.secondary)
+                    Text("Save posts, photos and videos from any site").foregroundStyle(.secondary)
                 }
             }
             GroupBox {
@@ -45,7 +45,7 @@ private struct SetupView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label(enabled ? "Extension enabled" : "Safari extension", systemImage: enabled ? "checkmark.circle" : "safari")
                     .font(.headline)
-                Text(enabled ? "Right-click a post or selection and choose “Save as Markdown”."
+                Text(enabled ? "Right-click a post, photo, video or selection on any site and choose “Save with Post Saver”."
                              : "Enable Post Saver and grant access to the sites you want to save from.")
                 Button("Open Safari Extensions") {
                     SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionID) { error in

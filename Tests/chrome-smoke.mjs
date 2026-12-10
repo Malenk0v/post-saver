@@ -12,9 +12,15 @@ import {setTimeout as delay} from "node:timers/promises";
 const [browser, extension] = process.argv.slice(2);
 if (!browser || !extension) throw new Error("Usage: node Tests/chrome-smoke.mjs CHROME_EXECUTABLE UNPACKED_EXTENSION");
 const profile = await mkdtemp(join(tmpdir(), "post-saver-chrome-"));
-const server = createServer((_, response) => {
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+const server = createServer((request, response) => {
+    if (request.url === "/pic.png") {
+        response.writeHead(200, {"content-type": "image/png"});
+        return response.end(png);
+    }
     response.writeHead(200, {"content-type": "text/html; charset=utf-8"});
-    response.end('<article>Another post</article><article><h2><a href="/note">Folder test</a></h2><p id="target">Keep this text.</p></article>');
+    response.end('<article>Another post</article><article><h2><a href="/note">Folder test</a></h2><p id="target">Keep this text.</p>' +
+        '<img src="/pic.png" width="300" height="200"></article>');
 });
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
@@ -87,12 +93,15 @@ try {
             const root = await (await navigator.storage.getDirectory()).getDirectoryHandle(${JSON.stringify(folder)});
             const site = await root.getDirectoryHandle('127.0.0.1');
             const names = []; for await (const key of site.keys()) names.push(key);
-            return [names, await (await (await site.getFileHandle('Folder test.md')).getFile()).text()];
+            const media = []; for await (const key of (await site.getDirectoryHandle('attachments')).keys()) media.push(key);
+            return [names.sort(), await (await (await site.getFileHandle('Folder test.md')).getFile()).text(), media];
         })()`);
-        assert.deepEqual(file[0], ["Folder test.md"]);
+        assert.deepEqual(file[0], ["Folder test.md", "attachments"]);
         assert.ok(file[1].includes("/note>") && file[1].includes("Keep this text.") && !file[1].includes("Another post"));
+        assert.equal(file[2].length, 1);
+        assert.ok(file[2][0].endsWith(".png") && file[1].includes("![](attachments/" + file[2][0] + ")"), file[1]);
     }
-    console.log("OK — installed Chrome extension, settings UI, capture, service worker, real file handles, duplicate, destination change");
+    console.log("OK — installed Chrome extension, settings UI, capture, service worker, real file handles, photo download, duplicate, destination change");
 } finally {
     await call("Browser.close").catch(() => proc.kill());
     if (proc.exitCode === null && proc.signalCode === null) await once(proc, "exit");

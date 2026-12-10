@@ -1,2 +1,2 @@
-"Context Menu Item Label for Command: save-post" = "Save as Markdown";
-"NSHumanReadableDescription" = "Save posts and selected text as Markdown in your chosen folder.";
+"Context Menu Item Label for Command: save-post" = "Save with Post Saver";
+"NSHumanReadableDescription" = "Save posts, photos and videos from any site as Markdown in your chosen folder.";

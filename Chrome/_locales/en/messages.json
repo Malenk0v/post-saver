@@ -1,15 +1,15 @@
 {
   "description": {
-    "message": "Save posts as local Markdown files in a folder you choose, organized by site."
+    "message": "Save posts, photos and videos from Instagram, X, Reddit, LinkedIn, Facebook, YouTube and any site as Markdown notes."
   },
   "options": {
     "message": "Post Saver settings"
   },
   "menu": {
-    "message": "Save as Markdown"
+    "message": "Save with Post Saver"
   },
   "intro": {
-    "message": "Right-click a post or selected text and choose “Save as Markdown”. Each site gets its own subfolder."
+    "message": "Right-click a post, photo, video or selected text on any site — Instagram, X, Reddit, LinkedIn, Facebook, YouTube and others — and choose “Save with Post Saver”. You get a Markdown note with the text and the link, and photos and videos are downloaded next to it. Each site gets its own subfolder."
   },
   "destination": {
     "message": "Destination folder"
@@ -21,7 +21,7 @@
     "message": "Allow access"
   },
   "none": {
-    "message": "Choose a folder for your Markdown files."
+    "message": "Choose a folder for your notes, photos and videos."
   },
   "ready": {
     "message": "Ready. Return to the post and save it."
@@ -40,5 +40,19 @@
   },
   "reload": {
     "message": "Reload this page and right-click the post again."
+  },
+  "videoLink": {
+    "message": "Video"
+  },
+  "streamVideo": {
+    "message": "Video: open the original post"
+  },
+  "mediaFailed": {
+    "message": "$COUNT$ file(s) could not be downloaded and were linked instead",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

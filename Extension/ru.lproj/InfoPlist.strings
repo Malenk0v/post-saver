@@ -1,2 +1,2 @@
-"Context Menu Item Label for Command: save-post" = "Сохранить в Markdown";
-"NSHumanReadableDescription" = "Сохраняет посты и выделенный текст как Markdown в выбранную папку.";
+"Context Menu Item Label for Command: save-post" = "Сохранить через Post Saver";
+"NSHumanReadableDescription" = "Сохраняет посты, фото и видео с любых сайтов в Markdown в выбранную папку.";

@@ -1,11 +1,11 @@
-"Save Safari posts as Markdown" = "Посты из Safari в Markdown";
+"Save posts, photos and videos from any site" = "Посты, фото и видео с любых сайтов";
 "Destination folder" = "Папка для постов";
 "Choose where to keep your Markdown files. Each site gets its own subfolder." = "Выберите, где хранить файлы .md. Для каждого сайта появится своя подпапка.";
 "Choose folder…" = "Выбрать папку…";
 "Change folder…" = "Изменить папку…";
 "Extension enabled" = "Расширение включено";
 "Safari extension" = "Расширение Safari";
-"Right-click a post or selection and choose “Save as Markdown”." = "Нажмите правой кнопкой на пост или выделенный текст и выберите «Сохранить в Markdown».";
+"Right-click a post, photo, video or selection on any site and choose “Save with Post Saver”." = "Нажмите правой кнопкой на пост, фото, видео или выделенный текст на любом сайте и выберите «Сохранить через Post Saver».";
 "Enable Post Saver and grant access to the sites you want to save from." = "Включите Post Saver и разрешите доступ к сайтам, с которых хотите сохранять посты.";
 "Open Safari Extensions" = "Открыть расширения Safari";
 "Open Safari → Settings → Extensions and select Post Saver." = "Откройте Safari → Настройки → Расширения и выберите Post Saver.";
@@ -20,3 +20,6 @@
 "Saved to " = "Сохранено в ";
 "Already saved to " = "Уже сохранено в ";
 "Could not save the post. " = "Не удалось сохранить пост. ";
+"Video" = "Видео";
+"Video: open the original post" = "Видео: откройте оригинальный пост";
+"%d file(s) could not be downloaded and were linked instead" = "не удалось скачать файлов: %d, вместо них оставлены ссылки";
