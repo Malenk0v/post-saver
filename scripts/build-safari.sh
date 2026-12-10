@@ -36,7 +36,7 @@ case "$team" in *[!A-Z0-9]*) echo "Unexpected team ID: $team" >&2; exit 2 ;; esa
 echo "Building Post Saver for Safari with team $team…"
 derived=$(mktemp -d "${TMPDIR:-/tmp}/post-saver-build.XXXXXX")
 trap 'rm -rf "$derived"' EXIT
-xcodebuild -project PostSaver.xcodeproj -scheme PostSaver -configuration Release -destination 'platform=macOS' \
+xcodebuild -project PostSaver.xcodeproj -scheme PostSaver -configuration Release -destination 'generic/platform=macOS' \
     -derivedDataPath "$derived" DEVELOPMENT_TEAM="$team" build -quiet
 mkdir -p "$out"
 rm -rf "$out/Post Saver.app"

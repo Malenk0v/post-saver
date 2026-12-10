@@ -43,6 +43,8 @@ asset_digest() {
     done
 }
 
+has_xcode() { xcodebuild -version >/dev/null 2>&1; }
+
 has_chrome() { [ -d "/Applications/Google Chrome.app" ] || [ -d "$HOME/Applications/Google Chrome.app" ]; }
 
 install_chrome() {
@@ -82,7 +84,7 @@ EOF
 
 install_safari() {
     bold "Post Saver for Safari"
-    command -v xcodebuild >/dev/null && xcodebuild -version >/dev/null 2>&1 ||
+    has_xcode ||
         fail "Safari needs Xcode to build the extension on your Mac. Install Xcode from the App Store, open it once, then run this again."
     tag=$(latest_json | json_field tag_name || echo main)
     step "Downloading Post Saver ${tag} source…"
@@ -97,7 +99,9 @@ install_safari() {
         curl -fsSL "https://github.com/$REPO/archive/refs/heads/main.tar.gz" | tar -xz -C "$work/source" --strip-components 1
     fi
     step "Building with your Apple Development certificate (takes a minute)…"
-    "$work/source/scripts/build-safari.sh" "$work/built" >/dev/null
+    "$work/source/scripts/build-safari.sh" "$work/built" >/dev/null ||
+        fail "The Safari build failed (see the messages above). If macOS asked to let codesign use a key, choose Always Allow and run again."
+    [ -d "$work/built/Post Saver.app" ] || fail "The Safari build produced no app."
 
     destination=/Applications
     [ -w "$destination" ] || destination="$HOME/Applications"
@@ -115,16 +119,26 @@ install_safari() {
 EOF
 }
 
-did=0
-if [ "$target" = chrome ] || [ "$target" = all ] || { [ "$target" = auto ] && has_chrome; }; then
-    install_chrome; did=1
-fi
-if [ "$target" = safari ] || [ "$target" = all ] || { [ "$target" = auto ] && xcodebuild -version >/dev/null 2>&1; }; then
-    install_safari; did=1
-fi
-if [ "$did" = 0 ]; then
-    echo "Found neither Google Chrome nor Xcode. Install Chrome, or Xcode for Safari, then run again."
-    echo "You can also choose explicitly: … | bash -s -- chrome   or   … | bash -s -- safari"
-    exit 1
-fi
-bold "Done."
+main() {
+    # Everything below runs only after bash has read the whole script, and nothing may
+    # read from stdin: with `curl … | bash` that would swallow the rest of the script.
+    exec </dev/null
+    local did=0
+    if [ "$target" = chrome ] || [ "$target" = all ] || { [ "$target" = auto ] && has_chrome; }; then
+        install_chrome; did=1
+    elif [ "$target" = auto ]; then
+        echo "Google Chrome not found in Applications — skipping Chrome."
+    fi
+    if [ "$target" = safari ] || [ "$target" = all ] || { [ "$target" = auto ] && has_xcode; }; then
+        install_safari; did=1
+    elif [ "$target" = auto ]; then
+        echo "Xcode not found — skipping Safari. Install Xcode from the App Store, open it once, then run: … | bash -s -- safari"
+    fi
+    if [ "$did" = 0 ]; then
+        echo "Nothing to install. Install Chrome, or Xcode for Safari, then run again."
+        exit 1
+    fi
+    bold "Done."
+}
+
+main

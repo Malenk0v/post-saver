@@ -16,7 +16,7 @@ security find-identity -p codesigning -v | grep -q "Developer ID Application" ||
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/post-saver-release.XXXXXX")
 trap 'rm -rf "$work"' EXIT
-xcodebuild -project PostSaver.xcodeproj -scheme PostSaver -configuration Release -destination 'platform=macOS' \
+xcodebuild -project PostSaver.xcodeproj -scheme PostSaver -configuration Release -destination 'generic/platform=macOS' \
     -derivedDataPath "$work/derived" DEVELOPMENT_TEAM="$POST_SAVER_TEAM" \
     CODE_SIGN_IDENTITY="Developer ID Application" OTHER_CODE_SIGN_FLAGS="--timestamp" build -quiet
 app="$work/derived/Build/Products/Release/Post Saver.app"
