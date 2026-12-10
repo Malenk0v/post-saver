@@ -3,7 +3,7 @@ import Security
 
 struct DestinationError: LocalizedError {
     var errorDescription: String?
-    init(_ message: String) { errorDescription = NSLocalizedString(message, comment: "") }
+    init(_ message: String) { errorDescription = Localized.string(message) }
 }
 
 /// App-scoped bookmarks belong to the process identity that created them.
@@ -44,6 +44,17 @@ struct Destination {
 
     var selectedPath: String? { try? choice().path }
 
+    private var languageFile: URL { configuration.deletingLastPathComponent().appendingPathComponent("language") }
+
+    /// Language picked in the app, read by the extension before every save.
+    var language: String {
+        get {
+            let value = (try? String(contentsOf: languageFile, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines)
+            return value.flatMap { Localized.languages.contains($0) ? $0 : nil } ?? "en"
+        }
+        nonmutating set { try? Data(newValue.utf8).write(to: languageFile, options: .atomic) }
+    }
+
     func choose(_ url: URL) throws {
         let accessed = url.startAccessingSecurityScopedResource()
         defer { if accessed { url.stopAccessingSecurityScopedResource() } }
@@ -61,9 +72,10 @@ struct Destination {
     func refreshFromPicker() throws {
         let selection = try choice()
         var stale = false
-        let url = try URL(resolvingBookmarkData: selection.pickerBookmark, options: [.withSecurityScope, .withoutUI],
-                          relativeTo: nil, bookmarkDataIsStale: &stale)
-        guard url.startAccessingSecurityScopedResource() else { throw Self.reselect }
+        // A bookmark made by another build or copy of the app cannot be resolved here.
+        guard let url = try? URL(resolvingBookmarkData: selection.pickerBookmark, options: [.withSecurityScope, .withoutUI],
+                                 relativeTo: nil, bookmarkDataIsStale: &stale),
+              url.startAccessingSecurityScopedResource() else { throw Self.reselect }
         defer { url.stopAccessingSecurityScopedResource() }
         try publish(url, id: selection.id)
     }

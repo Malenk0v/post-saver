@@ -46,7 +46,7 @@ struct Post {
 
 struct SaveError: LocalizedError {
     let errorDescription: String?
-    init(_ message: String) { errorDescription = NSLocalizedString(message, comment: "") }
+    init(_ message: String) { errorDescription = Localized.string(message) }
 }
 
 struct NoteStore {
@@ -106,13 +106,13 @@ struct NoteStore {
                     parts.append("![](attachments/" + file + ")")
                 } else {
                     failed += 1
-                    parts.append(item.isVideo ? "[▶ " + NSLocalizedString("Video", comment: "") + "](<" + item.url.absoluteString + ">)"
+                    parts.append(item.isVideo ? "[▶ " + Localized.string("Video") + "](<" + item.url.absoluteString + ">)"
                                               : "![](<" + item.url.absoluteString + ">)")
                 }
             }
         }
         if post.hasStreamVideo {
-            parts.append("[▶ " + NSLocalizedString("Video: open the original post", comment: "") + "](<" + post.source.absoluteString + ">)")
+            parts.append("[▶ " + Localized.string("Video: open the original post") + "](<" + post.source.absoluteString + ">)")
         }
         let data = Data((parts.joined(separator: "\n\n") + "\n").utf8)
         let staging = folder.appendingPathComponent(".postsaver-\(UUID().uuidString).tmp")

@@ -7,7 +7,7 @@ work=$(mktemp -d /private/tmp/post-saver-grant.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/first" "$work/second"
 for folder in first second; do echo fixture > "$work/$folder/fixture.txt"; done
-xcrun swiftc -parse-as-library Shared/Destination.swift Tests/FolderProbe.swift -o "$work/probe"
+xcrun swiftc -parse-as-library Shared/Destination.swift Shared/Localized.swift Tests/FolderProbe.swift -o "$work/probe"
 for role in chooser writer; do
     bundle="$work/$role.app"
     mkdir -p "$bundle/Contents/MacOS"

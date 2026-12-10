@@ -5,8 +5,9 @@
     const clean = text => (text || "").replace(/\r\n?/g, "\n").replace(/[ \t ]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
     // Slice by code points so a title never ends in half of an emoji.
     const normalizeTitle = text => Array.from(clean(text).replace(/\s+/g, " ")).slice(0, 160).join("");
-    const russian = (navigator.language || "").toLowerCase().startsWith("ru");
-    const ui = (english, ru) => russian ? ru : english;
+    // The extension passes the language chosen in its settings with every capture request.
+    let language = "en";
+    const ui = (english, ru) => language === "ru" ? ru : english;
     const safariAPI = globalThis.safari?.extension ? globalThis.safari : null;
     const hostIs = (host, ...domains) => domains.some(domain => host === domain || host.endsWith("." + domain));
     let click;
@@ -440,6 +441,7 @@
         safariAPI.self.addEventListener("message", event => {
             if (event.name === "save-result" && window === window.top) showNotice(event.message.text, event.message.failed);
             if (event.name !== "capture" || !click || click.token !== event.message.token) return;
+            if (event.message.lang) language = event.message.lang;
             try {
                 const post = capture();
                 if (post.media.length && window === window.top) showNotice(savingText(), false, true);
@@ -450,6 +452,7 @@
         chrome.runtime.onMessage.addListener((message, sender, reply) => {
             if (sender.id !== chrome.runtime.id) return;
             if (message.name === "capture") {
+                if (message.lang) language = message.lang;
                 try {
                     const post = capture(message.srcUrl);
                     if (post.media.length) showNotice(savingText(), false, true);

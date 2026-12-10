@@ -1,0 +1,67 @@
+name: Release
+# Push a tag such as v1.2.0 to publish a GitHub release with the Chrome extension
+# (ZIP and tarball) and, when signing secrets are configured, the notarized Safari app.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package and test
+        run: |
+          scripts/package-chrome.sh
+          unzip -q .build/post-saver-chrome.zip -d .build/unpacked
+          node Tests/chrome-smoke.mjs "$(command -v google-chrome)" ".build/unpacked/Post Saver for Chrome"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --title "Post Saver ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" .build/post-saver-chrome.zip .build/post-saver-chrome.tar.gz --clobber
+
+  safari:
+    needs: chrome
+    runs-on: macos-15
+    env:
+      HAS_SIGNING: ${{ secrets.DEVELOPER_ID_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip without a Developer ID
+        if: env.HAS_SIGNING != 'true'
+        run: echo "::notice::No DEVELOPER_ID_P12 secret, so no Safari app was published. Users can run scripts/install.sh safari."
+      - name: Import signing certificate
+        if: env.HAS_SIGNING == 'true'
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p "" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "" "$keychain"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+      - name: Build, notarize and publish
+        if: env.HAS_SIGNING == 'true'
+        env:
+          POST_SAVER_TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          NOTARY_PROFILE: post-saver
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          xcrun notarytool store-credentials post-saver --apple-id "$APPLE_ID" \
+            --team-id "$POST_SAVER_TEAM" --password "$APPLE_APP_PASSWORD"
+          scripts/package-safari.sh
+          gh release upload "$GITHUB_REF_NAME" .build/post-saver-safari.tar.gz --clobber

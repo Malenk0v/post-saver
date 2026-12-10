@@ -1,5 +1,136 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post Saver</title><link rel="stylesheet" href="options.css"></head>
-<body><main><img src="icons/128.png" width="84" height="84" alt=""><h1>Post Saver</h1><p id="intro"></p>
-<h2 id="destination"></h2><p id="folder" aria-live="polite"></p><button id="choose"></button> <button id="restore" hidden></button>
-<p id="status" role="status"></p></main><script type="module" src="options.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Saver</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <img src="icons/128.png" width="28" height="28" alt="">
+    <span class="brand">Post Saver</span>
+    <ol class="dots" id="dots" aria-hidden="true"></ol>
+  </header>
+
+  <!-- First-run tour. Each step is a full card; options.js moves between them. -->
+  <section id="tour" aria-live="polite">
+    <article class="step" data-step="welcome">
+      <div class="copy">
+        <div class="lang" role="radiogroup" data-i18n-label="language">
+          <button type="button" role="radio" data-lang="en">English</button><button type="button" role="radio" data-lang="ru">Русский</button>
+        </div>
+        <p class="eyebrow" data-i18n="tourEyebrow"></p>
+        <h1><span data-i18n="tourWelcomeTitle"></span> <em data-i18n="tourWelcomeAccent"></em></h1>
+        <p class="lead" data-i18n="tourWelcomeText"></p>
+      </div>
+      <div class="art art-welcome" aria-hidden="true">
+        <div class="float card c1"><b></b><i></i><i></i></div>
+        <div class="float card c2 photo"><span></span></div>
+        <div class="float card c3"><b></b><i></i></div>
+        <img class="hero" src="icons/256.png" width="168" height="168" alt="">
+      </div>
+    </article>
+
+    <article class="step" data-step="how">
+      <div class="copy">
+        <p class="eyebrow" data-i18n="tourHowEyebrow"></p>
+        <h2 data-i18n="tourHowTitle"></h2>
+        <p class="lead" data-i18n="tourHowText"></p>
+        <ul class="chips">
+          <li>Instagram</li><li>X</li><li>Reddit</li><li>LinkedIn</li><li>Facebook</li><li>YouTube</li><li data-i18n="tourAnySite"></li>
+        </ul>
+      </div>
+      <div class="art art-how" aria-hidden="true">
+        <div class="post">
+          <div class="who"><span class="avatar"></span><b></b></div>
+          <i></i><i></i><i class="short"></i>
+          <div class="pic"></div>
+        </div>
+        <div class="menu">
+          <div class="item"></div><div class="item"></div>
+          <div class="item hot"><img src="icons/32.png" width="14" height="14" alt=""><span data-i18n="menu"></span></div>
+          <div class="item"></div>
+        </div>
+        <div class="cursor"></div>
+        <div class="toast"><span>✓</span> <span data-i18n="saved"></span> · Instagram/…</div>
+      </div>
+    </article>
+
+    <article class="step" data-step="what">
+      <div class="copy">
+        <p class="eyebrow" data-i18n="tourWhatEyebrow"></p>
+        <h2 data-i18n="tourWhatTitle"></h2>
+        <ul class="facts">
+          <li><strong data-i18n="factTextTitle"></strong><span data-i18n="factText"></span></li>
+          <li><strong data-i18n="factMediaTitle"></strong><span data-i18n="factMedia"></span></li>
+          <li><strong data-i18n="factVideoTitle"></strong><span data-i18n="factVideo"></span></li>
+        </ul>
+      </div>
+      <div class="art art-what" aria-hidden="true">
+        <pre class="tree"><span class="row r1">📁 <b data-i18n="treeRoot"></b></span>
+<span class="row r2">  📁 Instagram</span>
+<span class="row r3">    📁 attachments</span>
+<span class="row r4">      🖼 3f9a1c0b7e2d.jpg</span>
+<span class="row r5">      🎬 a81c44d09e11.mp4</span>
+<span class="row r6">    📝 <span data-i18n="treeNote"></span>.md</span>
+<span class="row r7">  📁 YouTube</span>
+<span class="row r8">  📁 example.org</span></pre>
+      </div>
+    </article>
+
+    <article class="step" data-step="folder">
+      <div class="copy">
+        <p class="eyebrow" data-i18n="tourFolderEyebrow"></p>
+        <h2 data-i18n="tourFolderTitle"></h2>
+        <p class="lead" data-i18n="tourFolderText"></p>
+        <div id="folderSlot"></div>
+      </div>
+      <div class="art art-folder" aria-hidden="true">
+        <div class="vault"><img src="icons/256.png" width="120" height="120" alt=""><div class="ring"></div></div>
+      </div>
+    </article>
+
+    <article class="step" data-step="done">
+      <div class="copy">
+        <p class="eyebrow" data-i18n="tourDoneEyebrow"></p>
+        <h2 data-i18n="tourDoneTitle"></h2>
+        <ol class="tips">
+          <li data-i18n="tipReload"></li>
+          <li data-i18n="tipPin"></li>
+          <li data-i18n="tipTry"></li>
+        </ol>
+      </div>
+      <div class="art art-done" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="150" height="150"><circle class="circle" cx="60" cy="60" r="52"/><path class="tick" d="M38 62 l15 15 l30 -32"/></svg>
+      </div>
+    </article>
+
+    <footer class="nav">
+      <button class="ghost" id="back" data-i18n="back"></button>
+      <span class="spacer"></span>
+      <button class="ghost" id="skip" data-i18n="skip"></button>
+      <button id="next"></button>
+    </footer>
+  </section>
+
+  <!-- Settings shown after the tour. -->
+  <section id="settings" hidden>
+    <h1 class="settings-title" data-i18n="options"></h1>
+    <div class="lang" role="radiogroup" data-i18n-label="language">
+          <button type="button" role="radio" data-lang="en">English</button><button type="button" role="radio" data-lang="ru">Русский</button>
+        </div>
+    <p class="lead" data-i18n="intro"></p>
+    <h2 data-i18n="destination"></h2>
+    <div id="folderCard" class="folder-card">
+      <div class="folder-line"><span class="folder-icon" aria-hidden="true">📁</span><p id="folder" aria-live="polite"></p></div>
+      <div class="actions"><button id="choose"></button> <button id="restore" class="secondary" hidden></button></div>
+      <p id="status" role="status"></p>
+    </div>
+    <p><button class="link" id="tourAgain" data-i18n="tourAgain"></button></p>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

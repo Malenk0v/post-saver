@@ -54,5 +54,110 @@
         "content": "$1"
       }
     }
+  },
+  "tourEyebrow": {
+    "message": "Post Saver · welcome"
+  },
+  "tourWelcomeTitle": {
+    "message": "Save anything worth keeping —"
+  },
+  "tourWelcomeAccent": {
+    "message": "in one click."
+  },
+  "tourWelcomeText": {
+    "message": "Posts, photos and videos from Instagram, X, Reddit, LinkedIn, Facebook, YouTube and any other site become plain Markdown notes in a folder you own. Let’s set it up — it takes less than a minute."
+  },
+  "tourHowEyebrow": {
+    "message": "Step 1 · how it works"
+  },
+  "tourHowTitle": {
+    "message": "Right-click, then “Save with Post Saver”"
+  },
+  "tourHowText": {
+    "message": "Click on a post, a photo, a video or highlighted text. Post Saver figures out which post you meant and saves just that one."
+  },
+  "tourAnySite": {
+    "message": "any site"
+  },
+  "tourWhatEyebrow": {
+    "message": "Step 2 · what you get"
+  },
+  "tourWhatTitle": {
+    "message": "Ordinary files you can open anywhere"
+  },
+  "factTextTitle": {
+    "message": "Text and link"
+  },
+  "factText": {
+    "message": "A .md note with the post’s text and its permalink. Works great in Obsidian."
+  },
+  "factMediaTitle": {
+    "message": "Photos and videos"
+  },
+  "factMedia": {
+    "message": "Downloaded next to the note in attachments/, so nothing disappears when the post does."
+  },
+  "factVideoTitle": {
+    "message": "Streamed video"
+  },
+  "factVideo": {
+    "message": "YouTube and most Instagram, X and Facebook videos are streamed in pieces, so you get the cover and a link instead."
+  },
+  "treeRoot": {
+    "message": "Saved posts"
+  },
+  "treeNote": {
+    "message": "Morning at the lake"
+  },
+  "tourFolderEyebrow": {
+    "message": "Step 3 · your folder"
+  },
+  "tourFolderTitle": {
+    "message": "Where should notes go?"
+  },
+  "tourFolderText": {
+    "message": "Pick any folder — your Obsidian vault, Documents, or a synced folder. Chrome will ask for permission to write there. Each site gets its own subfolder."
+  },
+  "tourDoneEyebrow": {
+    "message": "All set"
+  },
+  "tourDoneTitle": {
+    "message": "You’re ready to save"
+  },
+  "tipReload": {
+    "message": "Reload tabs that were open before installing."
+  },
+  "tipPin": {
+    "message": "Pin Post Saver from the puzzle icon to reach these settings quickly."
+  },
+  "tipTry": {
+    "message": "Open any post, right-click it and choose “Save with Post Saver”."
+  },
+  "tourAgain": {
+    "message": "Show the welcome tour again"
+  },
+  "start": {
+    "message": "Get started"
+  },
+  "next": {
+    "message": "Continue"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "skip": {
+    "message": "Skip tour"
+  },
+  "finish": {
+    "message": "Start saving"
+  },
+  "chooseFirst": {
+    "message": "Choose a folder to continue"
+  },
+  "change": {
+    "message": "Change folder…"
+  },
+  "language": {
+    "message": "Interface language"
   }
 }

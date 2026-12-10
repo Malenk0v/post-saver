@@ -101,7 +101,13 @@ try {
         assert.equal(file[2].length, 1);
         assert.ok(file[2][0].endsWith(".png") && file[1].includes("![](attachments/" + file[2][0] + ")"), file[1]);
     }
-    console.log("OK — installed Chrome extension, settings UI, capture, service worker, real file handles, photo download, duplicate, destination change");
+    // Switching the language in settings changes the extension's own messages.
+    await evaluate(options, "document.querySelector('[data-lang=ru]').click()");
+    await delay(300);
+    assert.equal(await evaluate(options, "document.documentElement.lang"), "ru");
+    const russian = await clickMenu();
+    assert.ok(russian.text.startsWith("Уже сохранено"), russian.text);
+    console.log("OK — installed Chrome extension, settings UI, capture, service worker, real file handles, photo download, duplicate, destination change, language switch");
 } finally {
     await call("Browser.close").catch(() => proc.kill());
     if (proc.exitCode === null && proc.signalCode === null) await once(proc, "exit");

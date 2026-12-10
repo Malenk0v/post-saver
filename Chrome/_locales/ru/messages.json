@@ -54,5 +54,110 @@
         "content": "$1"
       }
     }
+  },
+  "tourEyebrow": {
+    "message": "Post Saver · добро пожаловать"
+  },
+  "tourWelcomeTitle": {
+    "message": "Сохраняйте всё важное —"
+  },
+  "tourWelcomeAccent": {
+    "message": "в один клик."
+  },
+  "tourWelcomeText": {
+    "message": "Посты, фото и видео из Instagram, X, Reddit, LinkedIn, Facebook, YouTube и любых других сайтов превращаются в обычные Markdown-заметки в вашей папке. Настроим всё меньше чем за минуту."
+  },
+  "tourHowEyebrow": {
+    "message": "Шаг 1 · как это работает"
+  },
+  "tourHowTitle": {
+    "message": "Правый клик → «Сохранить через Post Saver»"
+  },
+  "tourHowText": {
+    "message": "Нажмите на пост, фото, видео или выделенный текст. Post Saver сам поймёт, какой пост вы имели в виду, и сохранит только его."
+  },
+  "tourAnySite": {
+    "message": "любой сайт"
+  },
+  "tourWhatEyebrow": {
+    "message": "Шаг 2 · что вы получите"
+  },
+  "tourWhatTitle": {
+    "message": "Обычные файлы, которые открываются где угодно"
+  },
+  "factTextTitle": {
+    "message": "Текст и ссылка"
+  },
+  "factText": {
+    "message": "Заметка .md с текстом поста и прямой ссылкой на него. Отлично работает в Obsidian."
+  },
+  "factMediaTitle": {
+    "message": "Фото и видео"
+  },
+  "factMedia": {
+    "message": "Скачиваются рядом с заметкой в attachments/ и не пропадут, даже если пост удалят."
+  },
+  "factVideoTitle": {
+    "message": "Потоковое видео"
+  },
+  "factVideo": {
+    "message": "YouTube и большинство видео Instagram, X и Facebook идут фрагментами, поэтому для них сохраняются обложка и ссылка."
+  },
+  "treeRoot": {
+    "message": "Сохранённые посты"
+  },
+  "treeNote": {
+    "message": "Утро на озере"
+  },
+  "tourFolderEyebrow": {
+    "message": "Шаг 3 · ваша папка"
+  },
+  "tourFolderTitle": {
+    "message": "Куда сохранять заметки?"
+  },
+  "tourFolderText": {
+    "message": "Выберите любую папку — хранилище Obsidian, Документы или синхронизируемую папку. Chrome попросит разрешение на запись. Для каждого сайта появится своя подпапка."
+  },
+  "tourDoneEyebrow": {
+    "message": "Всё готово"
+  },
+  "tourDoneTitle": {
+    "message": "Можно сохранять"
+  },
+  "tipReload": {
+    "message": "Обновите вкладки, которые были открыты до установки."
+  },
+  "tipPin": {
+    "message": "Закрепите Post Saver через значок пазла, чтобы быстро открывать настройки."
+  },
+  "tipTry": {
+    "message": "Откройте любой пост, нажмите правой кнопкой и выберите «Сохранить через Post Saver»."
+  },
+  "tourAgain": {
+    "message": "Показать приветственный тур ещё раз"
+  },
+  "start": {
+    "message": "Начать"
+  },
+  "next": {
+    "message": "Дальше"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "skip": {
+    "message": "Пропустить"
+  },
+  "finish": {
+    "message": "Начать сохранять"
+  },
+  "chooseFirst": {
+    "message": "Сначала выберите папку"
+  },
+  "change": {
+    "message": "Изменить папку…"
+  },
+  "language": {
+    "message": "Язык интерфейса"
   }
 }

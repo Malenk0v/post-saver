@@ -12,7 +12,6 @@ const SITES = [
     [/(^|\.)(youtube\.com|youtu\.be)$/i, "YouTube"], [/(^|\.)threads\.(net|com)$/i, "Threads"], [/(^|\.)bsky\.app$/i, "Bluesky"],
     [/(^|\.)tiktok\.com$/i, "TikTok"], [/(^|\.)vk\.com$/i, "VK"], [/(^|\.)t\.me$/i, "Telegram"]
 ];
-const label = (key, fallback) => globalThis.chrome?.i18n?.getMessage(key) || fallback;
 
 function filename(title) {
     const safe = String(title).normalize("NFC").replace(/[\\/:*?"<>|#\[\]^\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
@@ -112,7 +111,7 @@ function checkPost(post) {
     if (post.body.length > 2000000) throw new Error("Post is too long");
 }
 
-export async function writePost(root, post) {
+export async function writePost(root, post, labels = {}) {
     checkPost(post);
     const url = new URL(post.source);
     if (!["https:", "http:"].includes(url.protocol) || !url.hostname || url.username || url.password) throw new Error("Invalid source URL");
@@ -138,12 +137,12 @@ export async function writePost(root, post) {
                 return "![](attachments/" + await download(attachments, media, video, url) + ")";
             } catch {
                 failed++;
-                return video ? "[▶ " + label("videoLink", "Video") + "](<" + media.href + ">)" : "![](<" + media.href + ">)";
+                return video ? "[▶ " + (labels.video || "Video") + "](<" + media.href + ">)" : "![](<" + media.href + ">)";
             }
         }));
         parts.push(...lines);
     }
-    if (post.video === true) parts.push("[▶ " + label("streamVideo", "Video: open the original post") + "](<" + url.href + ">)");
+    if (post.video === true) parts.push("[▶ " + (labels.stream || "Video: open the original post") + "](<" + url.href + ">)");
 
     const content = parts.join("\n\n") + "\n";
     const size = encoder.encode(content).byteLength;

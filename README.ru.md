@@ -4,7 +4,7 @@
 
 ![Post Saver — из Safari и Chrome в Markdown](docs/cover-ru.png)
 
-[Установка](#установка) · [Замеры](#замеры)
+[Установка одной командой](#установка) · [Инструкция по установке](INSTALL.md) · [Замеры](#замеры)
 
 Правый клик по посту, фото или видео в Safari или Chrome → **Сохранить через Post Saver**. Работает в Instagram, X, Reddit, LinkedIn, Facebook и YouTube, а на остальных сайтах — в универсальном режиме. В вашей папке на Mac появляется обычный файл `.md` с текстом и ссылкой на оригинал, а фото и видео скачиваются рядом. Его можно открыть в Finder, Obsidian, iA Writer или любом текстовом редакторе.
 
@@ -44,25 +44,33 @@
 
 ## Установка
 
-### Chrome
-1. Скачайте [ZIP для Chrome](https://github.com/Malenk0v/post-saver/releases/latest/download/post-saver-chrome.zip) и распакуйте его в папку, где будете хранить расширение.
-2. Откройте `chrome://extensions`, включите **Режим разработчика**, нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
-3. В открывшихся настройках Post Saver нажмите **Выбрать папку…** и разрешите запись. Обновите уже открытые вкладки. Затем нажмите правой кнопкой на пост, фото или видео и выберите **Сохранить через Post Saver**.
-4. Чтобы выбрать другую папку или восстановить разрешение после перезапуска браузера, нажмите на иконку Post Saver. Chrome хранит выбранную папку отдельно для каждого профиля.
+**Быстрее всего — одна команда в Терминале (macOS):**
 
-Версия Chrome работает в настольном браузере с File System Access API. Для неё достаточно ZIP, Xcode и приложение для Safari устанавливать не нужно.
+```bash
+curl -fsSL https://raw.githubusercontent.com/Malenk0v/post-saver/main/scripts/install.sh | bash
+```
+
+**Homebrew (Chrome):**
+
+```bash
+brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver && brew install --cask post-saver-chrome
+```
+
+**Через ИИ-агента** — напишите Claude Code, Codex или Cursor:
+
+> Установи Post Saver на этот Mac по инструкции https://github.com/Malenk0v/post-saver/blob/main/INSTALL.md, раздел «For AI agents».
+
+После установки Post Saver открывает анимированный приветственный тур: выбор языка (**английский или русский**), как работает сохранение, выбор папки (подойдёт хранилище Obsidian) и, в Safari, включение расширения. Chrome всё равно один раз попросит нажать **Загрузить распакованное** — для расширений не из Web Store иначе нельзя.
+
+Ручная установка для обоих браузеров, удаление и что именно делает каждая команда — в **[INSTALL.md](INSTALL.md)**.
+
+### Chrome
+
+Скачайте [ZIP для Chrome](https://github.com/Malenk0v/post-saver/releases/latest/download/post-saver-chrome.zip), распакуйте, откройте `chrome://extensions`, включите **Режим разработчика**, нажмите **Загрузить распакованное** и выберите **Post Saver for Chrome**. Работает в Chrome, Edge, Brave и Arc на любой ОС.
 
 ### Safari
 
-**Для запуска нужны macOS 13 или новее и Safari.** Релиз распространяется в исходниках. Для сборки понадобится Xcode с сертификатом Apple Development для macOS.
-
-1. Скачайте [исходники релиза](https://github.com/Malenk0v/post-saver/releases/latest) или клонируйте репозиторий. Откройте `PostSaver.xcodeproj`.
-2. В **Signing & Capabilities** выберите свою команду для целей **PostSaver** и **SafariExtension**. Проект использует один Team ID для общей папки настроек.
-3. Выберите схему **PostSaver**, устройство **My Mac** и нажмите **Run**. Для постоянной установки скопируйте собранное приложение в **Программы** и откройте его оттуда.
-4. В окне Post Saver нажмите **Выбрать папку…**. Подойдёт обычная папка, папка внутри iCloud Drive или папка хранилища Obsidian.
-5. Нажмите **Открыть расширения Safari**, включите Post Saver и разрешите ему доступ к нужным сайтам. Обновите уже открытую страницу и выберите **Сохранить через Post Saver** в контекстном меню.
-
-Изменить место сохранения можно в Post Saver кнопкой **Изменить папку…**. Следующие заметки появятся в новой папке, а прежние останутся на месте. [Как Safari включает расширения](https://developer.apple.com/documentation/safariservices/building-a-safari-app-extension).
+Нужны macOS 13+, Xcode и бесплатный Apple ID в Xcode → Настройки → Учётные записи: Safari загружает только расширения, подписанные сертификатом разработчика. Запустите `scripts/build-safari.sh` (или установщик одной командой) и откройте **Post Saver.app**. Приложение запоминает папку через security-scoped bookmarks.
 
 ## Замеры
 
@@ -77,7 +85,7 @@
 
 ```sh
 mkdir -p .build
-xcrun swiftc -O Extension/NoteStore.swift Tests/Benchmark.swift -o .build/benchmark
+xcrun swiftc -O Extension/NoteStore.swift Shared/Localized.swift Tests/Benchmark.swift -o .build/benchmark
 .build/benchmark
 ```
 
@@ -93,9 +101,11 @@ Chrome сохраняет разрешение на папку в IndexedDB и �
 
 Приложение написано на SwiftUI, расширение использует SafariServices и JavaScript. Сгенерированный проект Xcode включён в репозиторий. После изменений в `project.yml` пересоберите проект командой `xcodegen generate`.
 
+**Релиз.** Отправьте тег вида `v1.2.0`: [workflow релиза](.github/workflows/release.yml) прогонит тесты и опубликует ZIP и tar.gz для Chrome, которые используют установщик и Homebrew. Если заданы секреты `DEVELOPER_ID_P12`, `DEVELOPER_ID_P12_PASSWORD`, `APPLE_TEAM_ID`, `APPLE_ID` и `APPLE_APP_PASSWORD` (нужна платная программа Apple Developer), он также опубликует нотаризованное приложение для Safari под `brew install --cask post-saver`. Локально то же делает `scripts/package-safari.sh`.
+
 ```sh
 mkdir -p .build
-xcrun swiftc Tests/CaptureSmoke.swift Extension/NoteStore.swift -o .build/capture-smoke
+xcrun swiftc Tests/CaptureSmoke.swift Extension/NoteStore.swift Shared/Localized.swift -o .build/capture-smoke
 .build/capture-smoke
 ```
 

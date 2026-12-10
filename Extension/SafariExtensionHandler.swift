@@ -10,7 +10,8 @@ final class SafariExtensionHandler: SFSafariExtensionHandler {
 
     override func contextMenuItemSelected(withCommand command: String, in page: SFSafariPage, userInfo: [String: Any]?) {
         guard command == "save-post", let token = userInfo?["token"] as? String else { return }
-        page.dispatchMessageToScript(withName: "capture", userInfo: ["token": token])
+        let language = (try? Destination().language) ?? "en"
+        page.dispatchMessageToScript(withName: "capture", userInfo: ["token": token, "lang": language])
     }
 
     override func messageReceivedFromContainingApp(withName name: String, userInfo: [String: Any]?) {
@@ -23,17 +24,18 @@ final class SafariExtensionHandler: SFSafariExtensionHandler {
         Self.writer.async {
             let message: String
             let failed: Bool
+            Localized.language = (try? Destination().language) ?? "en"
             do {
                 let post = try Post(message: userInfo)
                 message = try Destination().withFolder { folder in
                     let result = try NoteStore(root: folder).save(post)
-                    let text = NSLocalizedString(result.created ? "Saved to " : "Already saved to ", comment: "") + folder.lastPathComponent + "/" + result.path
+                    let text = Localized.string(result.created ? "Saved to " : "Already saved to ") + folder.lastPathComponent + "/" + result.path
                     guard result.failedMedia > 0 else { return text }
-                    return text + " · " + String(format: NSLocalizedString("%d file(s) could not be downloaded and were linked instead", comment: ""), result.failedMedia)
+                    return text + " · " + String(format: Localized.string("%d file(s) could not be downloaded and were linked instead"), result.failedMedia)
                 }
                 failed = false
             } catch {
-                message = NSLocalizedString("Could not save the post. ", comment: "") + error.localizedDescription
+                message = Localized.string("Could not save the post. ") + error.localizedDescription
                 failed = true
             }
             DispatchQueue.main.async {

@@ -16,3 +16,11 @@ async function transaction(mode, operation) {
 }
 export const readFolder = () => transaction("readonly", store => store.get("folder"));
 export const storeFolder = folder => transaction("readwrite", store => store.put(folder, "folder"));
+
+// The interface language is chosen in the tour. English unless the person picks another.
+export const LANGUAGES = ["en", "ru"];
+export const readLanguage = async () => {
+    const value = await transaction("readonly", store => store.get("language"));
+    return LANGUAGES.includes(value) ? value : "en";
+};
+export const storeLanguage = language => transaction("readwrite", store => store.put(LANGUAGES.includes(language) ? language : "en", "language"));
