@@ -4,7 +4,7 @@
 
 ![Post Saver for Safari and Chrome. From browser to Markdown.](docs/cover.png)
 
-[Project page](https://malenk0v.github.io/post-saver/) · [Download for Chrome](https://github.com/Malenk0v/post-saver/releases/latest/download/post-saver-chrome.zip) · [Build for Safari](#safari) · [Benchmarks](#benchmarks)
+[Download for Chrome](https://github.com/Malenk0v/post-saver/releases/latest/download/post-saver-chrome.zip) · [Build for Safari](#safari) · [Benchmarks](#benchmarks)
 
 Right-click a post and choose **Save as Markdown**. Post Saver keeps the text and its original link together in a folder you choose. Open the resulting `.md` files in any text editor, point the extension at your Obsidian vault, or use a folder you already sync.
 

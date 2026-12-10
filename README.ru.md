@@ -4,7 +4,7 @@
 
 ![Post Saver — из Safari и Chrome в Markdown](docs/cover-ru.png)
 
-[Страница проекта](https://malenk0v.github.io/post-saver/ru.html) · [Установка](#установка) · [Замеры](#замеры)
+[Установка](#установка) · [Замеры](#замеры)
 
 Правый клик по посту в Safari или Chrome → **Сохранить в Markdown**. В вашей папке на Mac появляется обычный файл `.md` с текстом и ссылкой на оригинал. Его можно открыть в Finder, Obsidian, iA Writer или любом текстовом редакторе.
 
