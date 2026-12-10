@@ -164,6 +164,16 @@
         return canonical?.origin === here.origin ? tidy(canonical) : here;
     }
 
+    // Tab titles often start with an unread counter, e.g. "(106) YouTube".
+    const pageTitle = () => document.title.replace(/^\(\d+\+?\)\s*/, "");
+
+    // Everything under the cursor, top to bottom. Hover previews and transparent overlays
+    // (YouTube, Instagram) sit above the post, so the post itself is further down this list.
+    function underCursor(target, x, y) {
+        if (!x && !y) return [];
+        return document.elementsFromPoint(x, y).filter(element => element !== target && !element.contains(target)).slice(0, 12);
+    }
+
     const meta = name => document.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.content || "";
 
     // ---------- X ----------
@@ -256,7 +266,7 @@
         if (!id) return null;
         const shorts = here.pathname.startsWith("/shorts/");
         const title = clean(document.querySelector("ytd-watch-metadata h1, h1.ytd-watch-metadata, #title h1, ytd-reel-video-renderer[is-active] h2")?.textContent) ||
-            meta("og:title") || document.title.replace(/ - YouTube$/, "");
+            meta("og:title") || pageTitle().replace(/ - YouTube$/, "");
         const channel = clean(document.querySelector("ytd-watch-metadata #owner ytd-channel-name a, ytd-video-owner-renderer ytd-channel-name a")?.textContent);
         const description = clean(document.querySelector("ytd-watch-metadata #description-inline-expander #expanded yt-attributed-string")?.textContent) ||
             youtubeDescription(id) ||
@@ -373,7 +383,7 @@
             const video = meta("og:video:secure_url") || meta("og:video:url") || meta("og:video");
             if (!article && /\.(mp4|webm|mov)(\?|$)/i.test(video)) media.add("video", video);
         }
-        const title = normalizeTitle(heading || (article && body.split("\n")[0]) || document.title || source.hostname);
+        const title = normalizeTitle(heading || (article && body.split("\n")[0]) || pageTitle() || source.hostname);
         return {source: source.href, title, body};
     }
 
@@ -382,7 +392,7 @@
         if (!media.media.length) return null;
         const label = media.media[0].type === "video" ? ui("Video", "Видео") : ui("Photo", "Фото");
         const alt = normalizeTitle(target.closest("img")?.alt || "");
-        return {source: pageSource().href, title: alt || normalizeTitle(label + " · " + (document.title || location.hostname)), body: alt};
+        return {source: pageSource().href, title: alt || normalizeTitle(label + " · " + (pageTitle() || location.hostname)), body: alt};
     }
 
     const ADAPTERS = {x: captureX, youtube: captureYouTube, reddit: captureReddit, linkedin: captureLinkedIn,
@@ -409,13 +419,13 @@
         const selection = window.getSelection();
         const selected = selection?.rangeCount && selection.getRangeAt(0).intersectsNode(target) ? clean(selection.toString()) : "";
         const token = Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
-        click = { target, selected, token, href: location.href };
+        click = { target, selected, token, href: location.href, x: event.clientX, y: event.clientY };
         safariAPI?.extension.setContextMenuEventUserInfo(event, { token });
     }, true);
 
     function capture(srcUrl) {
         if (!click) throw new Error(ui("Right-click the post again.", "Нажмите на пост правой кнопкой ещё раз."));
-        const { target, selected, href } = click;
+        const { target, selected, href, x, y } = click;
         click = null;
         if (!target.isConnected || href !== location.href) {
             throw new Error(ui("The page changed. Select the post again.", "Страница изменилась. Выберите пост ещё раз."));
@@ -428,8 +438,23 @@
             else if (clicked?.tagName === "VIDEO") media.video(clicked);
             else if (webURL(srcUrl)) media.add(/\.(mp4|webm|mov)(\?|$)/i.test(srcUrl) ? "video" : "image", srcUrl);
         }
-        const adapter = ADAPTERS[platformOf(location.hostname)];
-        const post = adapter?.(target, selected, media) || (closest(target, CONTAINERS) || selected ? null : captureMediaOnly(target, media)) ||
+        const platform = platformOf(location.hostname);
+        const adapter = ADAPTERS[platform];
+        let post = adapter?.(target, selected, media);
+        for (const element of post || !adapter ? [] : underCursor(target, x, y)) {
+            post = adapter(element, selected, media);
+            if (post) break;
+        }
+        if (!post && adapter && !selected) {
+            // On a feed, saving "the page" would dump dozens of unrelated posts into one note.
+            post = captureMediaOnly(target, media);
+            if (!post) throw new Error(platform === "youtube"
+                ? ui("Right-click a video’s thumbnail or title, or open the video and right-click there.",
+                     "Нажмите правой кнопкой на обложку или название видео — или откройте видео и нажмите там.")
+                : ui("Right-click inside the post itself — its text, photo or date.",
+                     "Нажмите правой кнопкой внутри самого поста — на текст, фото или дату."));
+        }
+        post ||= (closest(target, CONTAINERS) || selected ? null : captureMediaOnly(target, media)) ||
             capturePage(target, selected, media);
         if (post.body.length > 500000) throw new Error(ui("Select a shorter passage to save.", "Выделите более короткий фрагмент."));
         return {source: post.source, title: post.title, body: post.body, media: media.media, video: media.stream};

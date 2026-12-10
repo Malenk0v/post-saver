@@ -44,10 +44,11 @@ final class Fixture: NSObject, WKNavigationDelegate {
         self.navigation = nil
     }
 
-    func capture(_ id: String) async throws -> Post {
+    func capture(_ id: String, at point: (Int, Int)? = nil) async throws -> Post {
+        let position = point.map { ", clientX: \($0.0), clientY: \($0.1)" } ?? ""
         let result = try await view.evaluateJavaScript("""
             window.post = window.menu = null;
-            document.getElementById('\(id)').dispatchEvent(new MouseEvent('contextmenu', {bubbles:true}));
+            document.getElementById('\(id)').dispatchEvent(new MouseEvent('contextmenu', {bubbles:true\(position)}));
             if (window.menu) window.receive({name: 'capture', message: window.menu});
             window.post
             """)
@@ -141,6 +142,20 @@ struct CaptureSmoke {
         let youtube = try await fixture.capture("yt")
         precondition(youtube.source.absoluteString == "https://www.youtube.com/watch?v=dQw4w9WgXcQ" && youtube.title == "A video title")
         precondition(youtube.hasStreamVideo && youtube.media.contains { $0.url.absoluteString.contains("hqdefault") })
+
+        // A hover preview covers the card: the video underneath is still found.
+        try await fixture.load("""
+            <style>body{margin:0}</style>
+            <div id="chips">Все · Музыка</div>
+            <ytd-rich-item-renderer style="display:block;width:320px"><a id="thumbnail" href="/watch?v=abcdefghijk"><img src="https://i.ytimg.com/vi/abcdefghijk/a.jpg" width="320" height="180"></a>
+            <a id="video-title-link" href="/watch?v=abcdefghijk"><span id="video-title">Under the preview</span></a></ytd-rich-item-renderer>
+            <ytd-video-preview id="preview" style="position:absolute;left:0;top:30px;width:320px;height:180px;display:block"><video></video></ytd-video-preview>
+            """, url: "https://www.youtube.com/")
+        let preview = try await fixture.capture("preview", at: (100, 100))
+        precondition(preview.title == "Under the preview" && preview.source.absoluteString == "https://www.youtube.com/watch?v=abcdefghijk", preview.title)
+        // Outside any video the feed is not saved as one giant note.
+        let feed = try? await fixture.capture("chips")
+        precondition(feed == nil, "a YouTube feed must not be saved whole")
 
         try await fixture.load("""
             <article class="post"><p id="ig">Caption text</p><a href="/p/Cabc123/"><time>1d</time></a>
