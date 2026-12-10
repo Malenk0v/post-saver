@@ -1,5 +1,6 @@
 # Install with:
 #   brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver
+#   brew trust malenk0v/post-saver
 #   brew install --cask post-saver-chrome
 cask "post-saver-chrome" do
   version :latest

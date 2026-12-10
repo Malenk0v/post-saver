@@ -31,10 +31,14 @@ brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver
 ```
 
 ```bash
+brew trust malenk0v/post-saver
+```
+
+```bash
 brew install --cask post-saver-chrome
 ```
 
-Then follow the Chrome step above (Load unpacked). After `brew upgrade`, press the ↻ button on Post Saver in `chrome://extensions`.
+Homebrew 7 asks you to trust third-party taps once with `brew trust`. Then follow the Chrome step above (Load unpacked). After `brew upgrade`, press the ↻ button on Post Saver in `chrome://extensions`.
 
 `brew install --cask post-saver` installs the Safari app once a release includes a notarized `post-saver-safari.tar.gz`. Until then, use the one-command installer for Safari.
 
@@ -106,10 +110,14 @@ brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver
 ```
 
 ```bash
+brew trust malenk0v/post-saver
+```
+
+```bash
 brew install --cask post-saver-chrome
 ```
 
-Дальше — тот же шаг «Загрузить распакованное». После `brew upgrade` нажмите ↻ у Post Saver в `chrome://extensions`.
+Homebrew 7 один раз просит подтвердить доверие стороннему tap через `brew trust`. Дальше — тот же шаг «Загрузить распакованное». После `brew upgrade` нажмите ↻ у Post Saver в `chrome://extensions`.
 
 `brew install --cask post-saver` поставит приложение для Safari, когда в релизе появится нотаризованный `post-saver-safari.tar.gz`. Пока для Safari используйте установку одной командой.
 

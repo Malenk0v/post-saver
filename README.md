@@ -53,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/Malenk0v/post-saver/main/scripts/in
 **Homebrew (Chrome):**
 
 ```bash
-brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver && brew install --cask post-saver-chrome
+brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver && brew trust malenk0v/post-saver && brew install --cask post-saver-chrome
 ```
 
 **With an AI agent** — tell Claude Code, Codex or Cursor:

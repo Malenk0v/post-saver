@@ -1,5 +1,6 @@
 # Safari app. Install with:
 #   brew tap malenk0v/post-saver https://github.com/Malenk0v/post-saver
+#   brew trust malenk0v/post-saver
 #   brew install --cask post-saver
 #
 # Needs a release asset post-saver-safari.tar.gz signed with a Developer ID and notarized
