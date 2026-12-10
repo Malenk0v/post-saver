@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+    <key>CFBundleDisplayName</key><string>Post Saver</string>
+    <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundlePackageType</key><string>XPC!</string>
+    <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>NSHumanReadableDescription</key>
+    <string>Save posts and selected text as Markdown in your chosen folder.</string>
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionPointIdentifier</key><string>com.apple.Safari.extension</string>
+        <key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).SafariExtensionHandler</string>
+        <key>SFSafariWebsiteAccess</key>
+        <dict><key>Level</key><string>All</string></dict>
+        <key>SFSafariContentScript</key>
+        <array><dict><key>Script</key><string>capture.js</string></dict></array>
+        <key>SFSafariContextMenu</key>
+        <array>
+            <dict>
+                <key>Command</key><string>save-post</string>
+                <key>Text</key><string>Save as Markdown</string>
+            </dict>
+        </array>
+    </dict>
+</dict>
+</plist>

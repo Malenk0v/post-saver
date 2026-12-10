@@ -1,0 +1,27 @@
+name: Browser checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app and Safari extension
+        run: xcodebuild -scheme PostSaver -configuration Release -derivedDataPath .build -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Exercise capture in WebKit
+        run: |
+          xcrun swiftc Tests/CaptureSmoke.swift Extension/NoteStore.swift -o .build/capture-smoke
+          .build/capture-smoke
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Load release bundle and exercise capture in Chrome
+        run: |
+          scripts/package-chrome.sh
+          unzip -q .build/post-saver-chrome.zip -d .build/unpacked
+          node Tests/chrome-smoke.mjs "$(command -v google-chrome)" .build/unpacked

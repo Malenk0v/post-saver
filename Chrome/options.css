@@ -1,0 +1,5 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#182037;background:#f7f6f1}
+main{max-width:480px;margin:clamp(24px,10vh,120px) auto;padding:32px;background:white;border:1px solid #dedfe1;border-radius:20px}
+h1{font-size:36px;letter-spacing:-.045em;margin:0} h2{font-size:18px;margin-top:32px}p{overflow-wrap:anywhere}
+button{background:#184bc8;color:white;font:inherit;border:0;border-radius:8px;cursor:pointer;padding:9px 16px}
+button:focus-visible{outline:3px solid #20263a;outline-offset:3px} #restore{background:#283851} #status:empty{display:none}

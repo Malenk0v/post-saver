@@ -1,0 +1,44 @@
+{
+  "description": {
+    "message": "Save posts as local Markdown files in a folder you choose, organized by site."
+  },
+  "options": {
+    "message": "Post Saver settings"
+  },
+  "menu": {
+    "message": "Save as Markdown"
+  },
+  "intro": {
+    "message": "Right-click a post or selected text and choose “Save as Markdown”. Each site gets its own subfolder."
+  },
+  "destination": {
+    "message": "Destination folder"
+  },
+  "choose": {
+    "message": "Choose folder…"
+  },
+  "restore": {
+    "message": "Allow access"
+  },
+  "none": {
+    "message": "Choose a folder for your Markdown files."
+  },
+  "ready": {
+    "message": "Ready. Return to the post and save it."
+  },
+  "needFolder": {
+    "message": "Open Post Saver and choose a writable folder, or restore folder access."
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "duplicate": {
+    "message": "Already saved"
+  },
+  "failed": {
+    "message": "Could not save"
+  },
+  "reload": {
+    "message": "Reload this page and right-click the post again."
+  }
+}

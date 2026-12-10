@@ -1,0 +1,45 @@
+name: PostSaver
+options:
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: Apple Development
+    POST_SAVER_BUNDLE_ID: io.github.Malenk0v.PostSaver
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_APP_SANDBOX: YES
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: 2
+targets:
+  PostSaver:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: Post Saver
+        PRODUCT_BUNDLE_IDENTIFIER: $(POST_SAVER_BUNDLE_ID)
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Shared/PostSaver.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+    dependencies:
+      - target: SafariExtension
+        embed: true
+  SafariExtension:
+    type: app-extension
+    platform: macOS
+    sources: [Extension, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(POST_SAVER_BUNDLE_ID).SafariExtension
+        INFOPLIST_FILE: Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Shared/PostSaver.entitlements
+        SKIP_INSTALL: YES
+schemes:
+  PostSaver:
+    build:
+      targets:
+        PostSaver: all
